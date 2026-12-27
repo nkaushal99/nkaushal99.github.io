@@ -144,7 +144,7 @@
         <div>
           <div class="eyebrow">Software Engineer · Hyderabad, India</div>
           <h1>I build <em>reliable</em> systems, from distributed backends to performance-aware C++.</h1>
-          <p class="lede">I’m Nikhil, a systems software engineer with 4+ years of experience building and supporting production software in Java and Python. My work spans distributed systems, production debugging, applied AI, Linux, and hands-on C++ performance engineering.</p>
+          <p class="lede">I’m Nikhil, a systems software engineer with 4+ years of experience building and supporting production software in Java and Python. My work spans distributed systems, production debugging, applied AI, Linux, and hands-on C++/CUDA performance engineering.</p>
           <div class="hero-links">
             <a class="button" href="mailto:kaushalnikhil99@gmail.com">Let’s talk <span>↗</span></a>
             <a class="button secondary" href="https://www.linkedin.com/in/kaushalnikhil99" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
@@ -154,7 +154,7 @@
         <aside class="profile-card" aria-label="Profile summary">
           <img src="https://github.com/nkaushal99.png" alt="Nikhil Kaushal" />
           <p>RHCSA and AWS Certified Developer – Associate. Interested in dependable distributed systems and measurable performance work.</p>
-          <span>Linux · C++ · Java · Python · AWS</span>
+          <span>Linux · C++ · CUDA · Java · Python · AWS</span>
         </aside>
       </section>
 
@@ -162,7 +162,7 @@
         <article class="signal"><div class="shape"></div><h2>Applied AI</h2><p>LLM orchestration, evaluation, and reusable agent skills.</p></article>
         <article class="signal"><div class="shape"></div><h2>Distributed Systems</h2><p>Eventing, ordering, deduplication, and concurrent workflows.</p></article>
         <article class="signal"><div class="shape"></div><h2>Backend & Data</h2><p>Java, Spring Boot, REST APIs, SQL/NoSQL, and caching.</p></article>
-        <article class="signal"><div class="shape"></div><h2>Systems Performance</h2><p>Linux, CPU profiling, cache-aware C++, OpenMP, and MPI.</p></article>
+        <article class="signal"><div class="shape"></div><h2>Systems Performance</h2><p>Linux, CPU/GPU profiling, cache-aware C++, CUDA, and Nsight Compute.</p></article>
       </section>
     </div>
 
@@ -216,11 +216,12 @@
         <div class="section-label">02 / Selected projects</div>
         <div class="section-content">
           <h2 class="section-title">Experiments that sharpen the craft.</h2>
-          <p class="section-intro">Public projects and documented case studies in parallel programming, cache-aware optimization, and applied AI.</p>
+          <p class="section-intro">Public projects and documented case studies in GPU/CPU performance engineering, parallel programming, cache-aware optimization, and applied AI.</p>
           <div class="project-grid">
-            <a class="project" href="https://github.com/nkaushal99/parallel-matrix-engine" target="_blank" rel="noreferrer"><span class="project-num">01 — HPC</span><h3>Parallel Matrix Engine</h3><p>C++17 matrix multiplication benchmark comparing naive, cache-aware, OpenMP, and MPI implementations. The two-rank MPI run recorded a 3.96× median speedup over the naive baseline for 512 × 512 matrices in the documented setup.</p><span class="project-arrow">↗</span></a>
-            <a class="project" href="https://github.com/dendibakh/perf-ninja" target="_blank" rel="noreferrer"><span class="project-num">02 — Performance</span><h3>Perf Ninja Case Studies</h3><p>Profiled C++ workloads with Intel VTune and applied data packing, loop transformations, SIMD-friendly restructuring, and false-sharing mitigation. Each change is validated and documented with its measurement context.</p><span class="project-arrow">↗</span></a>
-            <a class="project" href="https://github.com/nkaushal99/vibesense-agent" target="_blank" rel="noreferrer"><span class="project-num">03 — Agents</span><h3>VibeSense</h3><p>FastAPI service that turns live heart-rate signals and user preferences into mood suggestions for an iOS companion app.</p><span class="project-arrow">↗</span></a>
+            <a class="project" href="https://github.com/nkaushal99/cuda-nbody" target="_blank" rel="noreferrer"><span class="project-num">01 — GPU / CUDA</span><h3>CUDA N-Body Simulator</h3><p>All-pairs gravitational N-body simulation in CUDA C++, optimised variant by variant (tiling, refined reciprocal square root, float4/SoA layouts, ILP) with Nsight Compute profiling. Refined float4 kernel: 1.74× the naive kernel at 32,768 particles on an RTX 3050 laptop GPU, with benchmark reports and a simulation animation in the repo.</p><span class="project-arrow">↗</span></a>
+            <a class="project" href="https://github.com/nkaushal99/parallel-matrix-engine" target="_blank" rel="noreferrer"><span class="project-num">02 — HPC</span><h3>Parallel Matrix Engine</h3><p>C++17 matrix multiplication benchmark comparing naive, cache-aware, OpenMP, and MPI implementations. The two-rank MPI run recorded a 3.96× median speedup over the naive baseline for 512 × 512 matrices in the documented setup.</p><span class="project-arrow">↗</span></a>
+            <a class="project" href="https://github.com/dendibakh/perf-ninja" target="_blank" rel="noreferrer"><span class="project-num">03 — Performance</span><h3>Perf Ninja Case Studies</h3><p>Profiled C++ workloads with Intel VTune and applied data packing, loop transformations, SIMD-friendly restructuring, and false-sharing mitigation. Each change is validated and documented with its measurement context.</p><span class="project-arrow">↗</span></a>
+            <a class="project" href="https://github.com/nkaushal99/vibesense-agent" target="_blank" rel="noreferrer"><span class="project-num">04 — Agents</span><h3>VibeSense</h3><p>FastAPI service that turns live heart-rate signals and user preferences into mood suggestions for an iOS companion app.</p><span class="project-arrow">↗</span></a>
           </div>
         </div>
       </section>
@@ -230,7 +231,7 @@
         <div class="section-content">
           <h2 class="section-title">A pragmatic stack.</h2>
           <div class="skills">
-            <article class="skill-group"><h3>Linux &amp; performance</h3><p>Linux (RHCSA) · C++ · CMake · Intel VTune · perf · cache-aware optimization · OpenMP and MPI (project work)</p></article>
+            <article class="skill-group"><h3>Linux &amp; performance</h3><p>Linux (RHCSA) · C++ · CUDA · Nsight Compute · CMake · Intel VTune · perf · cache-aware optimization · OpenMP and MPI (project work)</p></article>
             <article class="skill-group"><h3>AI engineering</h3><p>LLMs · MCP · LangChain · LangGraph · agent orchestration · evaluation</p></article>
             <article class="skill-group"><h3>Backend & systems</h3><p>Java · Python · Spring Boot · FastAPI · Kafka · SQS · REST APIs · state machines</p></article>
             <article class="skill-group"><h3>Cloud & data</h3><p>AWS · DynamoDB · Redis · PostgreSQL · MySQL · Docker · Git · event-driven systems</p></article>
