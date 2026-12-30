@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume — Systems &amp; GPU Performance | Nikhil Kaushal</title>
+<meta name="description" content="Resume of Nikhil Kaushal: systems software engineer with production distributed-systems impact and measured CPU/GPU performance work in C++ and CUDA.">
+<link rel="stylesheet" href="style.css">
+</head><body><main>
+<nav><a class="brand" href="index.html">Nikhil Kaushal<span>.</span></a>
+<span class="links"><a href="index.html">Articles</a><a href="about.html">About</a><a href="concepts.html">Concepts</a><a class="active" href="resume.html">Resume</a></span></nav>
+
+<p class="eyebrow">Resume</p>
+<h1>Systems &amp; GPU<br><em>performance engineer.</em></h1>
+<p class="lede">Production impact at Demandbase, Murf AI and MSB Docs, plus public, measured C++/CUDA work. Interested in Linux/systems and CPU/GPU performance roles.</p>
+<p class="muted small">Hyderabad, India · <a href="mailto:kaushalnikhil99@gmail.com">kaushalnikhil99@gmail.com</a> · <a href="https://github.com/nkaushal99">github.com/nkaushal99</a> · <a href="https://www.linkedin.com/in/kaushalnikhil99/">LinkedIn</a></p>
+
+<div class="stats">
+<div class="stat"><b>10K+</b><span>weekly requests on a production multi-agent orchestration platform</span></div>
+<div class="stat"><b>−50%</b><span>LLM evaluation spend via versioned rubrics + batch inference</span></div>
+<div class="stat"><b>3× / −70%</b><span>TTS throughput / inference cost at Murf AI</span></div>
+<div class="stat"><b>1.74×</b><span>CUDA kernel speedup, profiled variant by variant</span></div>
+</div>
+
+<h2>Experience</h2>
+<div class="item"><h3>Demandbase — Software Engineer</h3><div class="date">Jun 2025 — Present · Hyderabad</div>
+<ul class="tight">
+<li>Diagnosed and fixed Java memory leaks via heap-dump analysis; no OutOfMemoryError recurred in the two-week post-deployment verification period.</li>
+<li>Built a multi-agent LLM orchestration pipeline turning production MCP trace telemetry into reusable agent skills (10K+ weekly requests).</li>
+<li>Cut LLM evaluation spend <b>50%</b> with versioned rubrics and batch inference.</li>
+</ul><p class="small">Java · Python · LLMs · MCP</p></div>
+
+<div class="item"><h3>Murf AI — Software Development Engineer</h3><div class="date">Mar 2024 — Jun 2025 · Bengaluru</div>
+<ul class="tight">
+<li>Scaled sentence-level TTS with batched parallel synthesis: <b>3× throughput</b>, <b>70% lower inference cost</b>, lower render latency.</li>
+<li>Version-aware async rendering with optimistic concurrency control — no lost updates, no centralised locking.</li>
+<li>Automated GitLab MR review + changelog agent (Python, LangGraph), cutting manual review prep <b>40%</b>.</li>
+</ul><p class="small">Java · Spring Boot · AWS SQS · DynamoDB · Lambda · Docker</p></div>
+
+<div class="item"><h3>MSB Docs — Software Development Engineer</h3><div class="date">Jan 2022 — Mar 2024 · Chandigarh</div>
+<ul class="tight">
+<li>Spring State Machine signing engine with guarded transitions and reusable action pipelines.</li>
+<li>Fixed the dual-write problem with the outbox pattern + CDC.</li>
+<li>SQS FIFO workflows with partitioning and deduplication for per-tenant ordering.</li>
+</ul><p class="small">Java · Spring Boot · Kafka · SQL · REST APIs</p></div>
+
+<h2>Projects &amp; proof</h2>
+<div class="item"><a class="title" href="https://github.com/nkaushal99/cuda-nbody">CUDA N-Body Simulator</a>
+<p>All-pairs gravitational simulation in CUDA C++: CPU-reference validation, naive → tiled → refined-rsqrt → float4/SoA → ILP kernels, Nsight Compute reports per variant. Refined float4 is <b>1.74×</b> the naive kernel at 32,768 particles on an RTX 3050 laptop GPU (~9 ms/timestep); profiling showed an instruction-bound kernel (82.75% SM vs 0.13% DRAM); max sampled energy drift 0.44%.</p></div>
+
+<div class="pcard">
+<div class="head"><div class="avatar gpu">NK</div><div><h3>Nikhil Kaushal</h3><div class="sub">LeetGPU · nkaushal99 · CUDA on Tesla T4</div></div></div>
+<div style="margin-top:16px">
+<div class="bar-row"><span>Solved</span><span class="bar gpu"><i style="width:2%"></i></span><b>3/152</b></div>
+<div class="bar-row"><span>Easy</span><span class="bar gpu"><i style="width:15%"></i></span><b>3/20</b></div>
+</div>
+<div class="chips"><span class="chip">✅ Vector Addition · 1.18 ms</span><span class="chip">✅ Matrix Transpose · 2.63 ms</span><span class="chip">✅ Matrix Multiplication · 919.64 ms</span></div>
+<p class="muted small" style="margin:0">Started December 2026 · 22 submissions · solutions + notes mirrored on GitHub</p>
+<a class="btn" href="https://leetgpu.com/nkaushal99">View LeetGPU profile →</a>
+<a class="btn" href="https://github.com/nkaushal99/LeetGPU" style="margin-left:8px">Solutions repo →</a>
+</div>
+
+<div class="item"><a class="title" href="https://github.com/nkaushal99/parallel-matrix-engine">Parallel Matrix Engine</a>
+<p>C++17 matmul: naive → loop-reordered → cache-blocked → OpenMP → MPI. MPI (2 ranks) 3.96× median vs naive at 512×512 over 110 runs per variant, with methodology and plots in the repo.</p></div>
+
+<div class="item"><a class="title" href="https://github.com/nkaushal99">Perf Ninja case studies</a>
+<p>False sharing 205.58 → 29.61 ms (6.94×), Gaussian blur 273 → 18 ms, loop interchange 584 → 57 ms, matrix-transpose tiling 10.3 → 4.25 ms (2.42×), data packing 40 → 12 bytes (~3.5×), vectorisation 31.74 → 2.83 µs (11.2×). Profiled with Intel VTune.</p></div>
+
+<div class="pcard">
+<div class="head"><div class="avatar">NK</div><div><h3>Nikhil Kaushal</h3><div class="sub">LeetCode · kaushalnikhil99 · Rank 315,230</div></div></div>
+<div style="margin-top:16px">
+<div class="bar-row"><span>Java</span><span class="bar"><i style="width:100%"></i></span><b>417</b></div>
+<div class="bar-row"><span>Python3</span><span class="bar py"><i style="width:33%"></i></span><b>139</b></div>
+<div class="bar-row"><span>C++</span><span class="bar cpp"><i style="width:12%"></i></span><b>48</b></div>
+</div>
+<div class="chips"><span class="chip">Array ×221</span><span class="chip">String ×136</span><span class="chip">Hash Table ×87</span><span class="chip">Two Pointers ×63</span><span class="chip">DFS ×55</span><span class="chip">Tree ×51</span><span class="chip">DP ×43</span></div>
+<p class="muted small" style="margin:0">🏅 50 Days badges — 2023 · 2025 · 2026</p>
+<a class="btn" href="https://leetcode.com/u/kaushalnikhil99/">View LeetCode profile →</a>
+</div>
+
+<h2>GitHub</h2>
+<div class="pcard dark">
+<div class="head"><div class="avatar gh">NK</div><div><h3>Nikhil Kaushal</h3><div class="sub">GitHub · nkaushal99 · HPC &amp; distributed systems</div></div></div>
+<div class="chips"><span class="chip">80 contributions in the last year</span><span class="chip">21 public repositories</span><span class="chip">🦈 Pull Shark ×2</span><span class="chip">Quickdraw</span><span class="chip">YOLO</span></div>
+<div class="chips"><span class="chip">cuda-nbody</span><span class="chip">LeetGPU</span><span class="chip">parallel-matrix-engine</span><span class="chip">pmpp-cuda-learning</span><span class="chip">sonic-muse ⭐4</span></div>
+<a href="https://github.com/nkaushal99"><img class="contrib" width="663" height="104" src="https://ghchart.rshah.org/39d353/nkaushal99" onerror="this.onerror=null;this.src='https://github-readme-activity-graph.vercel.app/graph?username=nkaushal99&theme=github-dark&hide_border=true'" alt="GitHub contribution heatmap for nkaushal99 — 80 contributions in the last year"></a>
+<p class="muted small" style="margin:10px 0 0">CUDA · C++ · Java · Python · Linux — kernel optimisation, cache-aware C++, and production backend/AI systems.</p>
+<a class="btn" href="https://github.com/nkaushal99">View GitHub profile →</a>
+</div>
+
+<h2>Skills</h2>
+<ul class="tight">
+<li><b>Systems &amp; performance:</b> Linux (RHCSA), C++, CUDA, Nsight Compute, Intel VTune, perf, cache-aware optimisation, OpenMP, MPI, CMake</li>
+<li><b>Backend &amp; distributed:</b> Java, Python, Spring Boot, FastAPI, Kafka, SQS, DynamoDB, PostgreSQL, Redis, REST APIs, state machines</li>
+<li><b>Cloud &amp; AI:</b> AWS, Docker, LLMs, MCP, LangChain, LangGraph, agent orchestration, LLM evaluation</li>
+</ul>
+
+<h2>Education &amp; credentials</h2>
+<ul class="tight">
+<li><b>B.E. Computer Engineering</b> — Thapar Institute of Engineering &amp; Technology, 2018–2022, CGPA 9.3</li>
+<li><b>Red Hat Certified System Administrator (RHCSA)</b> — Nov 2026</li>
+<li><b>AWS Certified Developer – Associate</b> — Feb 2026</li>
+<li><b>AWS Certified Solutions Architect – Associate</b></li>
+</ul>
+
+<footer><span>© 2026 Nikhil Kaushal · Hyderabad, India</span>
+<span><a href="https://github.com/nkaushal99">GitHub</a><a href="https://www.linkedin.com/in/kaushalnikhil99/">LinkedIn</a><a href="mailto:kaushalnikhil99@gmail.com">Email</a></span></footer>
+</main></body></html>

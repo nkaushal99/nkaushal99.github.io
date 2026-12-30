@@ -1,260 +1,80 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Nikhil Kaushal — systems software engineer building reliable backend, distributed, and performance-focused software." />
-    <meta name="theme-color" content="#f6f4ee" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='24' cy='32' r='17' fill='%23ff715b'/%3E%3Ccircle cx='43' cy='32' r='17' fill='%23b8ff5a'/%3E%3C/svg%3E" />
-    <title>Nikhil Kaushal — Systems Software Engineer</title>
-    <style>
-      :root {
-        --ink: #17211f;
-        --muted: #59645f;
-        --paper: #f6f4ee;
-        --card: #fffcf6;
-        --line: #d9ddd4;
-        --acid: #b8ff5a;
-        --teal: #0f7469;
-        --coral: #ff715b;
-        --serif: Iowan Old Style, Palatino Linotype, Book Antiqua, Palatino, Georgia, serif;
-        --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      }
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikhil Kaushal — Systems &amp; GPU Performance</title>
+<meta name="description" content="Systems software engineer in Hyderabad working on Linux, C++, CUDA and CPU/GPU performance. Measured kernels, profiling notes, LeetGPU and LeetCode practice, and production systems.">
+<link rel="stylesheet" href="style.css">
+</head><body><main>
+<nav><a class="brand" href="index.html">Nikhil Kaushal<span>.</span></a>
+<span class="links"><a class="active" href="index.html">Articles</a><a href="about.html">About</a><a href="concepts.html">Concepts</a><a href="resume.html">Resume</a></span></nav>
 
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        color: var(--ink);
-        background: var(--paper);
-        font-family: var(--sans);
-        font-size: 16px;
-        line-height: 1.55;
-      }
-      a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-      a:hover { color: var(--teal); }
+<p class="eyebrow">Linux · C++ · CUDA · CPU/GPU Performance</p>
+<h1>Systems software,<br><em>measured.</em></h1>
+<p class="lede">I build production systems at Demandbase in Hyderabad — and spend the rest of my time lower in the stack, writing CUDA kernels and profiling CPU/GPU code. Everything here comes with numbers.</p>
+<p class="muted">Currently practising GPU kernels on LeetGPU and interested in Linux/systems and CPU/GPU performance roles.</p>
 
-      .shell { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
-      .topbar {
-        display: flex; align-items: center; justify-content: space-between;
-        padding: 22px 0; border-bottom: 1px solid var(--line);
-        font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-      }
-      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-      .brand-mark { width: 11px; height: 11px; background: var(--coral); border-radius: 50%; box-shadow: 8px 0 0 var(--acid); }
-      .nav { display: flex; gap: 18px; color: var(--muted); }
-      .nav a { text-decoration: none; }
+<div class="stats">
+  <div class="stat"><b>1.74×</b><span>cuda-nbody refined float4 kernel vs naive, 32,768 particles</span></div>
+  <div class="stat"><b>6.94×</b><span>false-sharing fix, 205.58 ms → 29.61 ms (Perf Ninja)</span></div>
+  <div class="stat"><b>3×</b><span>TTS throughput at Murf AI, with 70% lower inference cost</span></div>
+  <div class="stat"><b>604</b><span>LeetCode solves by language: Java 417 · Python 139 · C++ 48</span></div>
+</div>
 
-      .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr); gap: 50px; padding: 88px 0 75px; }
-      .eyebrow, .section-label { color: var(--teal); font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-      h1 { max-width: 850px; margin: 13px 0 24px; font: 700 clamp(3.2rem, 7.1vw, 6.6rem)/.95 var(--serif); letter-spacing: -.065em; }
-      .hero h1 em { color: var(--teal); font-style: italic; }
-      .lede { max-width: 700px; margin: 0; color: #35423d; font: 1.17rem/1.68 var(--sans); }
-      .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
-      .button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 999px; text-decoration: none; font-size: .88rem; font-weight: 750; }
-      .button:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
-      .button.secondary { background: transparent; color: var(--ink); }
+<h2>Articles &amp; write-ups</h2>
+<div class="item"><a class="title" href="https://github.com/nkaushal99/cuda-nbody">Optimising an N-body kernel, variant by variant</a>
+<div class="date">December 2026 · CUDA · Nsight Compute</div>
+<p>Naive → shared-memory tiled → refined rsqrt → float4/SoA → unrolling → ILP, profiled at every step. The kernel turned out instruction-bound: 82.75% SM throughput vs 0.13% DRAM.</p></div>
 
-      .profile-card { align-self: end; position: relative; padding: 22px; background: var(--ink); color: #f7f8f1; border-radius: 4px; overflow: hidden; }
-      .profile-card::after { content: ""; position: absolute; inset: auto -75px -82px auto; width: 220px; height: 220px; border-radius: 50%; background: var(--acid); opacity: .95; }
-      .profile-card img { display: block; width: 74px; height: 74px; border: 2px solid var(--acid); border-radius: 50%; filter: grayscale(1); position: relative; z-index: 1; }
-      .profile-card p { position: relative; z-index: 1; margin: 26px 0 0; font-family: var(--serif); font-size: 1.28rem; line-height: 1.2; }
-      .profile-card span { position: relative; z-index: 1; display: block; margin-top: 8px; color: #c5ccc5; font-size: .82rem; }
+<div class="item"><a class="title" href="https://github.com/nkaushal99/parallel-matrix-engine">Cache, threads, ranks: five ways to multiply matrices</a>
+<div class="date">C++17 · OpenMP · MPI</div>
+<p>Naive → loop-reordered → cache-blocked → OpenMP → MPI at 512×512, 110 runs per variant. MPI (2 ranks) reached a 3.96× median speedup over naive in the documented setup.</p></div>
 
-      .signal-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-      .signal { min-height: 170px; padding: 26px 25px; border-right: 1px solid var(--line); }
-      .signal:last-child { border: 0; }
-      .signal h2 { margin: 32px 0 0; font: 700 1.42rem/1.05 var(--serif); letter-spacing: -.03em; }
-      .signal p { margin: 10px 0 0; color: var(--muted); font-size: .87rem; }
-      .signal .shape { width: 31px; height: 31px; background: var(--acid); border-radius: 50%; }
-      .signal:nth-child(2) .shape { background: var(--coral); border-radius: 0; transform: rotate(45deg); }
-      .signal:nth-child(3) .shape { background: var(--teal); border-radius: 0 50% 50% 50%; }
-      .signal:nth-child(4) .shape { border: 8px solid var(--ink); background: transparent; }
+<div class="item"><a class="title" href="https://github.com/nkaushal99">Perf Ninja case studies: profile first, then optimise</a>
+<div class="date">C++ · Intel VTune · cache behaviour</div>
+<p>False sharing 205.58 → 29.61 ms, Gaussian blur 273 → 18 ms, data packing 40 → 12 bytes (~3.5×), and an 11.2× auto-vectorisation win — each documented with its measurement context.</p></div>
 
-      main { padding: 92px 0 60px; }
-      .section { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 42px; padding: 0 0 78px; }
-      .section-content { min-width: 0; }
-      .section-title { margin: -7px 0 28px; font: 700 clamp(2.35rem, 4vw, 3.8rem)/.98 var(--serif); letter-spacing: -.055em; }
-      .section-intro { max-width: 720px; margin: -4px 0 35px; color: var(--muted); font-size: 1.04rem; }
+<h2>Practice, in public</h2>
+<div class="pcard">
+<div class="head"><div class="avatar gpu">NK</div><div><h3>Nikhil Kaushal</h3><div class="sub">LeetGPU · nkaushal99 · CUDA on Tesla T4</div></div></div>
+<div style="margin-top:16px">
+<div class="bar-row"><span>Solved</span><span class="bar gpu"><i style="width:2%"></i></span><b>3/152</b></div>
+<div class="bar-row"><span>Easy</span><span class="bar gpu"><i style="width:15%"></i></span><b>3/20</b></div>
+</div>
+<div class="chips"><span class="chip">✅ Vector Addition · 1.18 ms</span><span class="chip">✅ Matrix Transpose · 2.63 ms</span><span class="chip">✅ Matrix Multiplication · 919.64 ms</span></div>
+<p class="muted small" style="margin:0">Started December 2026 · 22 submissions · solutions + notes mirrored on GitHub</p>
+<a class="btn" href="https://leetgpu.com/nkaushal99">View LeetGPU profile →</a>
+<a class="btn" href="https://github.com/nkaushal99/LeetGPU" style="margin-left:8px">Solutions repo →</a>
+</div>
 
-      .experience { border-top: 1px solid var(--line); }
-      .role { display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 28px; padding: 30px 0; border-bottom: 1px solid var(--line); }
-      .date { color: var(--muted); font-size: .85rem; font-weight: 650; }
-      .role h3 { margin: 0; font-size: 1.06rem; line-height: 1.3; }
-      .role h3 span { color: var(--teal); }
-      .role .location { display: block; margin-top: 3px; color: var(--muted); font-size: .87rem; }
-      .role ul { margin: 14px 0 0; padding-left: 19px; }
-      .role li + li { margin-top: 8px; }
-      .stack { margin-top: 15px; color: var(--muted); font-size: .84rem; }
-      .stack strong { color: var(--ink); }
+<div class="pcard">
+<div class="head"><div class="avatar">NK</div><div><h3>Nikhil Kaushal</h3><div class="sub">LeetCode · kaushalnikhil99 · Rank 315,230</div></div></div>
+<div style="margin-top:16px">
+<div class="bar-row"><span>Java</span><span class="bar"><i style="width:100%"></i></span><b>417</b></div>
+<div class="bar-row"><span>Python3</span><span class="bar py"><i style="width:33%"></i></span><b>139</b></div>
+<div class="bar-row"><span>C++</span><span class="bar cpp"><i style="width:12%"></i></span><b>48</b></div>
+</div>
+<div class="chips"><span class="chip">Array ×221</span><span class="chip">String ×136</span><span class="chip">Hash Table ×87</span><span class="chip">Two Pointers ×63</span><span class="chip">DFS ×55</span><span class="chip">Tree ×51</span><span class="chip">DP ×43</span></div>
+<p class="muted small" style="margin:0">🏅 50 Days badges — 2023 · 2025 · 2026</p>
+<a class="btn" href="https://leetcode.com/u/kaushalnikhil99/">View LeetCode profile →</a>
+</div>
+<p>Strongest areas by solved count: arrays (221), strings (136), hash tables (87), two pointers (63), DFS (55), trees (51) and dynamic programming (43).</p></div>
 
-      .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-      .project { min-height: 245px; padding: 26px; border: 1px solid var(--line); background: var(--card); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
-      .project:hover { color: var(--ink); transform: translateY(-4px); box-shadow: 5px 6px 0 var(--ink); }
-      .project-num { color: var(--teal); font-size: .76rem; font-weight: 800; letter-spacing: .1em; }
-      .project h3 { margin: 54px 0 10px; font: 700 2rem/1 var(--serif); letter-spacing: -.05em; }
-      .project p { margin: 0; color: var(--muted); font-size: .92rem; }
-      .project-arrow { display: block; margin-top: 24px; font-size: 1.35rem; }
+<div class="pcard dark">
+<div class="head"><div class="avatar gh">NK</div><div><h3>Nikhil Kaushal</h3><div class="sub">GitHub · nkaushal99 · HPC &amp; distributed systems</div></div></div>
+<div class="chips"><span class="chip">80 contributions in the last year</span><span class="chip">21 public repositories</span><span class="chip">🦈 Pull Shark ×2</span><span class="chip">Quickdraw</span><span class="chip">YOLO</span></div>
+<div class="chips"><span class="chip">cuda-nbody</span><span class="chip">LeetGPU</span><span class="chip">parallel-matrix-engine</span><span class="chip">pmpp-cuda-learning</span><span class="chip">sonic-muse ⭐4</span></div>
+<a href="https://github.com/nkaushal99"><img class="contrib" width="663" height="104" src="https://ghchart.rshah.org/39d353/nkaushal99" onerror="this.onerror=null;this.src='https://github-readme-activity-graph.vercel.app/graph?username=nkaushal99&theme=github-dark&hide_border=true'" alt="GitHub contribution heatmap for nkaushal99 — 80 contributions in the last year"></a>
+<p class="muted small" style="margin:10px 0 0">CUDA · C++ · Java · Python · Linux — kernel optimisation, cache-aware C++, and production backend/AI systems.</p>
+<a class="btn" href="https://github.com/nkaushal99">View GitHub profile →</a>
+</div>
 
-      .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-      .skill-group { padding: 22px 0; border-top: 2px solid var(--ink); }
-      .skill-group h3 { margin: 0 0 10px; font: 700 1.45rem var(--serif); letter-spacing: -.035em; }
-      .skill-group p { margin: 0; color: var(--muted); font-size: .91rem; }
+<h2>Work</h2>
+<div class="work"><span><strong>Demandbase</strong><br><span class="role">Software Engineer — distributed systems, production debugging, LLM evaluation</span></span><span class="when">2025 — Present</span></div>
+<div class="work"><span><strong>Murf AI</strong><br><span class="role">Software Development Engineer — 3× TTS throughput, 70% lower inference cost</span></span><span class="when">2024 — 2025</span></div>
+<div class="work"><span><strong>MSB Docs</strong><br><span class="role">Software Development Engineer — event-driven signing workflows</span></span><span class="when">2022 — 2024</span></div>
+<p class="muted small" style="margin-top:14px"><a href="resume.html">Full resume →</a> · B.E. Computer Engineering, Thapar Institute (CGPA 9.3) · RHCSA · AWS Developer – Associate</p>
 
-      .footer { padding: 50px 0 36px; background: var(--ink); color: #f7f7ef; }
-      .footer-grid { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
-      .footer h2 { max-width: 640px; margin: 11px 0 0; font: 700 clamp(2.5rem, 5vw, 4.8rem)/.95 var(--serif); letter-spacing: -.065em; }
-      .footer h2 em { color: var(--acid); }
-      .contact-list { display: grid; gap: 9px; margin: 30px 0 0; }
-      .contact-list a { color: #fff; font-weight: 700; }
-      .footnote { margin-top: 58px; color: #aeb8ad; font-size: .78rem; }
 
-      @media (max-width: 800px) {
-        .shell { padding: 0 20px; }
-        .nav { display: none; }
-        .hero { grid-template-columns: 1fr; gap: 35px; padding: 60px 0; }
-        .profile-card { max-width: 410px; }
-        .signal-grid { grid-template-columns: repeat(2, 1fr); }
-        .signal:nth-child(2) { border-right: 0; }
-        .signal:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-        main { padding-top: 62px; }
-        .section { grid-template-columns: 1fr; gap: 18px; padding-bottom: 60px; }
-        .role { grid-template-columns: 1fr; gap: 10px; }
-        .project-grid, .skills { grid-template-columns: 1fr; }
-        .footer-grid { display: block; }
-      }
-
-      @media (max-width: 430px) {
-        h1 { font-size: 3.35rem; }
-        .signal { min-height: 145px; padding: 20px 16px; }
-        .signal h2 { margin-top: 22px; font-size: 1.15rem; }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="shell">
-      <header class="topbar">
-        <a class="brand" href="#top"><span class="brand-mark"></span>Nikhil Kaushal</a>
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Stack</a><a href="#contact">Contact</a>
-        </nav>
-      </header>
-
-      <section class="hero" id="top">
-        <div>
-          <div class="eyebrow">Software Engineer · Hyderabad, India</div>
-          <h1>I build <em>reliable</em> systems, from distributed backends to performance-aware C++.</h1>
-          <p class="lede">I’m Nikhil, a systems software engineer with 4+ years of experience building and supporting production software in Java and Python. My work spans distributed systems, production debugging, applied AI, Linux, and hands-on C++/CUDA performance engineering.</p>
-          <div class="hero-links">
-            <a class="button" href="mailto:kaushalnikhil99@gmail.com">Let’s talk <span>↗</span></a>
-            <a class="button secondary" href="https://www.linkedin.com/in/kaushalnikhil99" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
-            <a class="button secondary" href="https://github.com/nkaushal99" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-          </div>
-        </div>
-        <aside class="profile-card" aria-label="Profile summary">
-          <img src="https://github.com/nkaushal99.png" alt="Nikhil Kaushal" />
-          <p>RHCSA and AWS Certified Developer – Associate. Interested in dependable distributed systems and measurable performance work.</p>
-          <span>Linux · C++ · CUDA · Java · Python · AWS</span>
-        </aside>
-      </section>
-
-      <section class="signal-grid" aria-label="Areas of expertise">
-        <article class="signal"><div class="shape"></div><h2>Applied AI</h2><p>LLM orchestration, evaluation, and reusable agent skills.</p></article>
-        <article class="signal"><div class="shape"></div><h2>Distributed Systems</h2><p>Eventing, ordering, deduplication, and concurrent workflows.</p></article>
-        <article class="signal"><div class="shape"></div><h2>Backend & Data</h2><p>Java, Spring Boot, REST APIs, SQL/NoSQL, and caching.</p></article>
-        <article class="signal"><div class="shape"></div><h2>Systems Performance</h2><p>Linux, CPU/GPU profiling, cache-aware C++, CUDA, and Nsight Compute.</p></article>
-      </section>
-    </div>
-
-    <main class="shell">
-      <section class="section" id="work">
-        <div class="section-label">01 / Experience</div>
-        <div class="section-content">
-          <h2 class="section-title">Things I’ve built at work.</h2>
-          <div class="experience">
-            <article class="role">
-              <div class="date">Jun 2025 — Present</div>
-              <div>
-                <h3>Demandbase <span>· Software Engineer</span></h3><span class="location">Hyderabad, India</span>
-                <ul>
-                  <li>Diagnosed and fixed Java memory leaks with heap-dump analysis; no OutOfMemoryError recurred during the two-week post-deployment verification period.</li>
-                  <li>Built a multi-agent LLM orchestration pipeline that turns production MCP trace telemetry into reusable agent skills.</li>
-                  <li>Enhanced LLM evaluation with versioned rubrics and batch inference, cutting evaluation spend by <strong>50%</strong>.</li>
-                </ul>
-                <p class="stack"><strong>Stack:</strong> Java, Python, LLMs, MCP</p>
-              </div>
-            </article>
-            <article class="role">
-              <div class="date">Mar 2024 — Jun 2025</div>
-              <div>
-                <h3>Murf AI <span>· Software Engineer</span></h3><span class="location">Bengaluru, India</span>
-                <ul>
-                  <li>Scaled sentence-level TTS with batched parallel synthesis: <strong>3× throughput</strong>, <strong>70% lower inference cost</strong>, and lower render latency.</li>
-                  <li>Implemented version-aware asynchronous rendering with optimistic concurrency control to prevent lost updates and stale responses without centralized locking.</li>
-                  <li>Engineered an automated GitLab Merge Request review and changelog agent using Python and LangGraph, cutting manual code-review preparation and release-note drafting time across team repositories by <strong>40%</strong>.</li>
-                </ul>
-                <p class="stack"><strong>Stack:</strong> Java, Spring Boot, AWS SQS, DynamoDB, Lambda, Docker</p>
-              </div>
-            </article>
-            <article class="role">
-              <div class="date">Jan 2022 — Mar 2024</div>
-              <div>
-                <h3>MSB Docs <span>· Software Engineer</span></h3><span class="location">Chandigarh, India</span>
-                <ul>
-                  <li>Built a Spring State Machine signing engine with guarded transitions and reusable action pipelines.</li>
-                  <li>Fixed the dual-write problem in an event-publishing service using the outbox pattern and coupling with CDC.</li>
-                  <li>Designed SQS FIFO workflows with partitioning and deduplication to preserve per-tenant ordering while allowing independent workflows to run concurrently.</li>
-                </ul>
-                <p class="stack"><strong>Stack:</strong> Java, Spring Boot, Kafka, SQL, REST APIs</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="projects">
-        <div class="section-label">02 / Selected projects</div>
-        <div class="section-content">
-          <h2 class="section-title">Experiments that sharpen the craft.</h2>
-          <p class="section-intro">Public projects and documented case studies in GPU/CPU performance engineering, parallel programming, cache-aware optimization, and applied AI.</p>
-          <div class="project-grid">
-            <a class="project" href="https://github.com/nkaushal99/cuda-nbody" target="_blank" rel="noreferrer"><span class="project-num">01 — GPU / CUDA</span><h3>CUDA N-Body Simulator</h3><p>All-pairs gravitational N-body simulation in CUDA C++, optimised variant by variant (tiling, refined reciprocal square root, float4/SoA layouts, ILP) with Nsight Compute profiling. Refined float4 kernel: 1.74× the naive kernel at 32,768 particles on an RTX 3050 laptop GPU, with benchmark reports and a simulation animation in the repo.</p><span class="project-arrow">↗</span></a>
-            <a class="project" href="https://github.com/nkaushal99/parallel-matrix-engine" target="_blank" rel="noreferrer"><span class="project-num">02 — HPC</span><h3>Parallel Matrix Engine</h3><p>C++17 matrix multiplication benchmark comparing naive, cache-aware, OpenMP, and MPI implementations. The two-rank MPI run recorded a 3.96× median speedup over the naive baseline for 512 × 512 matrices in the documented setup.</p><span class="project-arrow">↗</span></a>
-            <a class="project" href="https://github.com/dendibakh/perf-ninja" target="_blank" rel="noreferrer"><span class="project-num">03 — Performance</span><h3>Perf Ninja Case Studies</h3><p>Profiled C++ workloads with Intel VTune and applied data packing, loop transformations, SIMD-friendly restructuring, and false-sharing mitigation. Each change is validated and documented with its measurement context.</p><span class="project-arrow">↗</span></a>
-            <a class="project" href="https://github.com/nkaushal99/vibesense-agent" target="_blank" rel="noreferrer"><span class="project-num">04 — Agents</span><h3>VibeSense</h3><p>FastAPI service that turns live heart-rate signals and user preferences into mood suggestions for an iOS companion app.</p><span class="project-arrow">↗</span></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="skills">
-        <div class="section-label">03 / Toolset</div>
-        <div class="section-content">
-          <h2 class="section-title">A pragmatic stack.</h2>
-          <div class="skills">
-            <article class="skill-group"><h3>Linux &amp; performance</h3><p>Linux (RHCSA) · C++ · CUDA · Nsight Compute · CMake · Intel VTune · perf · cache-aware optimization · OpenMP and MPI (project work)</p></article>
-            <article class="skill-group"><h3>AI engineering</h3><p>LLMs · MCP · LangChain · LangGraph · agent orchestration · evaluation</p></article>
-            <article class="skill-group"><h3>Backend & systems</h3><p>Java · Python · Spring Boot · FastAPI · Kafka · SQS · REST APIs · state machines</p></article>
-            <article class="skill-group"><h3>Cloud & data</h3><p>AWS · DynamoDB · Redis · PostgreSQL · MySQL · Docker · Git · event-driven systems</p></article>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer" id="contact">
-      <div class="shell">
-        <div class="footer-grid">
-          <div>
-            <div class="section-label" style="color: var(--acid)">04 / Contact</div>
-            <h2>Let’s build something <em>useful.</em></h2>
-          </div>
-          <div class="contact-list">
-            <a href="mailto:kaushalnikhil99@gmail.com">kaushalnikhil99@gmail.com ↗</a>
-            <a href="https://www.linkedin.com/in/kaushalnikhil99" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/nkaushal99" target="_blank" rel="noreferrer">GitHub ↗</a>
-          </div>
-        </div>
-        <div class="footnote">© 2026 Nikhil Kaushal · Built as a static site for GitHub Pages</div>
-      </div>
-    </footer>
-  </body>
-</html>
+<footer><span>© 2026 Nikhil Kaushal · Hyderabad, India</span>
+<span><a href="https://github.com/nkaushal99">GitHub</a><a href="https://www.linkedin.com/in/kaushalnikhil99/">LinkedIn</a><a href="mailto:kaushalnikhil99@gmail.com">Email</a></span></footer>
+</main></body></html>
